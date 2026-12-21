@@ -1,23 +1,29 @@
-import type { Metadata } from "next";
-import { Open_Sans, Raleway } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bodoni_Moda, IBM_Plex_Sans_Condensed } from "next/font/google";
+import { copy } from "@/content/copy";
 import "./globals.css";
 
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
-const raleway = Raleway({
-  variable: "--font-raleway",
+const plexCondensed = IBM_Plex_Sans_Condensed({
+  variable: "--font-plex-condensed",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "RS Logistics Limited | Your Trusted Logistics Partner",
-  description:
-    "RS Logistics Limited – a leading logistics company providing freight forwarding, customs clearance, trucking, warehousing, and supply chain management services across Asia-Pacific.",
+  title: copy.meta.title,
+  description: copy.meta.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#201512",
 };
 
 export default function RootLayout({
@@ -26,11 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${openSans.variable} ${raleway.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en-IN" className={`${bodoni.variable} ${plexCondensed.variable} antialiased`}>
+      <body className="min-h-svh">{children}</body>
     </html>
   );
 }
